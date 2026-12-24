@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputPath>bin/$(Configuration)-Remote/</OutputPath>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <WarningsAsErrors>CS1591</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../DemoTrust.cs" Link="DemoTrust.cs" />
+    <PackageReference Include="RequestProcessing.Core.RemoteCapability" Version="[$(RequestProcessingSdkVersion)]" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15" PrivateAssets="all" />
+    <PackageReference Include="WolverineFx.Sqlite" Version="6.64.0" />
+    <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.64.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,18 @@
+language: workflow/1
+machine:
+  id: presence
+  version: 2
+  start: Submitted
+  states:
+    Submitted:
+      when: { manager: PendingManagerApproval, admin: PendingAdminApproval }
+    PendingManagerApproval:
+      when: { approve: Approved, reject: Rejected, escalate: PendingAdminApproval }
+    PendingAdminApproval:
+      when: { approve: Approved, reject: Rejected }
+    Approved: { end: true }
+    Rejected: { end: true }
+releases:
+  - id: attendance.presence
+    version: 2
+    use: presence@2
