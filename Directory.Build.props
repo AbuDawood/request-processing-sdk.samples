@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <RequestProcessingSdkVersion Condition="'$(RequestProcessingSdkVersion)' == ''">1.0.0</RequestProcessingSdkVersion>
+  </PropertyGroup>
+</Project>

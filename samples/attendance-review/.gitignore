@@ -1,0 +1,8 @@
+/.local/
+/src/Review.Api/wwwroot/vendor/
+*.db*
+*.log
+*.pyc
+__pycache__/
+**/bin/
+**/obj/

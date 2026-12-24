@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Attendance.Api/Attendance.Api.csproj" />
+  <Project Path="src/Review.Api/Review.Api.csproj" />
+</Solution>
