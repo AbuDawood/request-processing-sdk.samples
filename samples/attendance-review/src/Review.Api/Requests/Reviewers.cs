@@ -20,6 +20,7 @@ internal static class Reviewers
     /// <returns>Only requests visible to this actor.</returns>
     internal static IQueryable<ReviewRequest> Visible(IQueryable<ReviewRequest> query, string actor)
     {
+        // TODO-SDK-07 Filter visible requests here and check assignment again when acting.
         var (role, office) = People[actor];
         return query.Where(r => r.Organization == office && r.Subject != actor &&
             (role != "Manager" || (r.Manager == actor && !r.Late)));

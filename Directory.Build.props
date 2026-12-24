@@ -1,5 +1,6 @@
 <Project>
   <PropertyGroup>
+    <!-- TODO-SDK-02 Both hosts read the same SDK version here. -->
     <RequestProcessingSdkVersion Condition="'$(RequestProcessingSdkVersion)' == ''">1.0.0</RequestProcessingSdkVersion>
   </PropertyGroup>
 </Project>

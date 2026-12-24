@@ -130,6 +130,7 @@ public sealed partial class AttendanceClient(RemoteClient client, DemoTrust demo
         var binding = await BindAsync<ApplyDecision, Receipt>(DemoTrust.Movements, Operation, ct);
         if (binding.Pin != reservation.Pin)
             throw new RemoteFailure(RemoteError.Conflict);
+        // TODO-SDK-09 Use the saved input and key for the independent receipt lookup.
         return send
             ? await client.InvokeAsync(binding, reservation.Input, reservation.Call, ct)
             : await client.ReadReceiptAsync(binding, reservation.Input, reservation.Call, ct);

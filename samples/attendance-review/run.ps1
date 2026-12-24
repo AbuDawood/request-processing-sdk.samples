@@ -15,6 +15,7 @@ if ($Redeliver) {
     return
 }
 if (!$Setup -and !$HostName) { throw 'Select Attendance or Review' }
+# TODO-SDK-03 Initialize both stores with the same run name and port block.
 $hosts = if ($Setup) { 'Attendance','Review' } else { $HostName }
 foreach ($api in $hosts) {
     dotnet "src/$api.Api/bin/Release-Remote/net10.0/$api.Api.dll" --run $Run --port $Port --setup $Setup.IsPresent --reminder $Reminder --deadline $Deadline

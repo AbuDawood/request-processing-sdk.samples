@@ -43,6 +43,7 @@ if (setup && !File.Exists(manifest))
 if (!File.Exists(manifest) || File.ReadAllText(manifest) != port.ToString())
     throw new InvalidOperationException("Run setup first and use the original port pair for this run.");
 
+// TODO-SDK-04 Keep each service ID unique within the attendance application.
 var catalogue = builder.Services.AddRemoteCapability(DemoTrust.EnvironmentId, DemoTrust.Server, server =>
     server.AddApplication(DemoTrust.Application, application =>
     {

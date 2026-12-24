@@ -3,6 +3,7 @@ param([switch]$NoRestore)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 Set-Location $PSScriptRoot
+# TODO-SDK-01 Restore both hosts before building the board.
 if (!$NoRestore) {
     dotnet restore AttendanceSample.slnx --source https://api.nuget.org/v3/index.json
 }

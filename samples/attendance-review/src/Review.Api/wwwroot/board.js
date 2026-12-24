@@ -102,6 +102,7 @@ function Board(){
     const head=div("request",button("← Inbox",()=>go(0)),h("h2",null,d.employee),pill(d.status),pill(d.operation));
     const m=d.movement;
     if(view===2)return div("",head,history(d));
+    // TODO-SDK-10 Compare the receipt key with the decision key and the owner effect count.
     if(view===5)return div("",head,panel("Correlation and idempotency",pairs({
       Correlation:d.correlation,"Simulation run":d.run,"Movement / request":d.id,"Referral message":d.message,
       "Workflow instance":d.workflow,"Release digest":d.digest,"Operation ID":d.operationId,"Decision key":d.decisionKey,
