@@ -62,6 +62,7 @@ internal sealed class ReviewService(IDbContextFactory<InboxDbContext> factory, A
             r.DecisionKey = decision.Key;
             reservation = attendance.Prepare(r, decision);
             r.AutoAt = null;
+            // TODO-SDK-08 Persist the decision and attempt before calling the owner.
             Reserve(db, r, reservation, choice.Signal);
             revision = r.Revision;
             await db.SaveChangesAsync();

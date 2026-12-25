@@ -59,6 +59,7 @@ internal static class MovementOperations
     /// <param name="service">Attendance movement service on the private server.</param>
     internal static void Declare(RemoteService service)
     {
+        // TODO-SDK-05 Pair the command with a receipt reader for interrupted calls.
         service.Query<Selection, MovementView, Reader>("movement.read", 1, RestOperation.Selected);
         service.Command<ApplyDecision, Receipt, Writer, ReceiptReader>("presence.apply-decision", 1, RestOperation.Execute);
     }

@@ -17,6 +17,7 @@ public sealed class WorkflowRules
         {
             var yaml = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, $"review-{version}.yaml"));
             var start = Stopwatch.GetTimestamp();
+            // TODO-SDK-06 Compile each release once and keep its digest for later decisions.
             var result = new WorkflowCompiler().Compile(yaml, "yaml");
             Measurements.Add("SDK compile", Stopwatch.GetElapsedTime(start).TotalMilliseconds);
             if (result.Plan?.ReleaseVersion != version)
